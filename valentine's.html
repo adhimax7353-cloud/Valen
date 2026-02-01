@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Will you be my Valentine Anjana Senan ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+  box-sizing:border-box;
+  font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body{
+  margin:0;
+  height:100vh;
+  background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  position:relative;
+}
+
+/* Floating hearts */
+.hearts{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+}
+
+.heart-float{
+  position:absolute;
+  bottom:-20px;
+  animation:floatUp linear infinite;
+  opacity:0.8;
+}
+
+@keyframes floatUp{
+  0%{transform:translateY(0) scale(1);opacity:0;}
+  10%{opacity:1;}
+  100%{transform:translateY(-110vh) scale(1.5);opacity:0;}
+}
+
+.heart-float:nth-child(1){left:10%;font-size:20px;animation-duration:6s;}
+.heart-float:nth-child(2){left:25%;font-size:26px;animation-duration:8s;}
+.heart-float:nth-child(3){left:40%;font-size:22px;animation-duration:7s;}
+.heart-float:nth-child(4){left:55%;font-size:30px;animation-duration:9s;}
+.heart-float:nth-child(5){left:70%;font-size:24px;animation-duration:6.5s;}
+.heart-float:nth-child(6){left:85%;font-size:20px;animation-duration:8.5s;}
+
+/* Card */
+.card{
+  background:#fff;
+  padding:28px 24px;
+  border-radius:20px;
+  width:90%;
+  max-width:380px;
+  text-align:center;
+  box-shadow:0 20px 40px rgba(0,0,0,.2);
+  z-index:2;
+}
+
+h1{
+  color:#e63946;
+  font-size:26px;
+  line-height:1.3;
+}
+
+p{
+  color:#555;
+  font-size:16px;
+  line-height:1.6;
+  margin:18px 0;
+}
+
+.buttons{
+  display:flex;
+  gap:15px;
+  justify-content:center;
+  flex-wrap:wrap;
+}
+
+button{
+  padding:12px 22px;
+  border:none;
+  border-radius:30px;
+  font-size:16px;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.yes{
+  background:#e63946;
+  color:white;
+}
+
+.no{
+  background:#ddd;
+  color:#555;
+}
+
+/* Footer text */
+footer{
+  margin-top:18px;
+  font-size:13px;
+  color:#e63946;
+  font-weight:600;
+}
+
+/* Ending page */
+.ending{
+  animation:fadeIn 1.5s ease;
+}
+
+@keyframes fadeIn{
+  from{opacity:0; transform:scale(0.9);}
+  to{opacity:1; transform:scale(1);}
+}
+
+.poem{
+  font-size:20px;
+  color:#e63946;
+  line-height:1.6;
+  font-weight:600;
+  text-shadow:0 0 8px rgba(230,57,70,0.3);
+}
+
+.signature{
+  margin-top:25px;
+  font-size:14px;
+  color:#555;
+}
+</style>
+</head>
+
+<body>
+
+<div class="hearts">
+  <div class="heart-float">❤️</div>
+  <div class="heart-float">💖</div>
+  <div class="heart-float">💕</div>
+  <div class="heart-float">💘</div>
+  <div class="heart-float">💗</div>
+  <div class="heart-float">❤️</div>
+</div>
+
+<div class="card">
+  <div id="content">
+    <h1>Will you be my Valentine<br>Anjana Senan? 💌</h1>
+    <p>
+      I’m asking nicely now…<br>
+      but emotionally 😌❤️
+    </p>
+
+    <div class="buttons">
+      <button class="yes" onclick="finalYes()">Yes 💕</button>
+      <button class="no" onclick="handleNo()">No 🙈</button>
+    </div>
+  </div>
+
+  <footer>10000 Ummmas for my love 💋💋💋</footer>
+</div>
+
+<script>
+let noCount = 0;
+
+function handleNo(){
+  noCount++;
+  const content = document.getElementById("content");
+
+  if(noCount === 1){
+    content.innerHTML = `
+      <h1>You sure? 🥺💔</h1>
+      <p>Think again…<br>My heart is very fragile 😔</p>
+      <div class="buttons">
+        <button class="yes" onclick="finalYes()">Yes 💕</button>
+        <button class="no" onclick="handleNo()">No 😐</button>
+      </div>
+    `;
+  }
+  else if(noCount === 2){
+    content.innerHTML = `
+      <h1>Please try again 🙏😔</h1>
+      <p>This button is not meant to be pressed that much 🥹</p>
+      <div class="buttons">
+        <button class="yes" onclick="showFinal()">Try Again 🔄</button>
+      </div>
+    `;
+  }
+}
+
+function showFinal(){
+  document.getElementById("content").innerHTML = `
+    <h1>😌❤️</h1>
+    <p><b>അവസാനത്തെ ആണേ നോക്കി ഞെക്കണേ</b> 🥹</p>
+    <div class="buttons">
+      <button class="yes" onclick="finalYes()">yes baby 💕</button>
+      <button class="yes" onclick="finalYes()">നിന്നെ ഉറുമ്പ് കടിക്കും 😏</button>
+    </div>
+  `;
+}
+
+function finalYes(){
+  document.getElementById("content").innerHTML = `
+    <div class="ending">
+      <div class="poem">
+        അന്ന് ആദ്യമായ് കണ്ട നാളിൽ<br>
+        പ്രാണനായി നീ<br>
+        പ്രാണനായി നീ
+      </div>
+
+      <div class="signature">
+        <br>By yours lovingly 💖<br>
+        <b>(Adhippan)</b><br>
+        AKA Adhithyan S C
+      </div>
+    </div>
+  `;
+}
+</script>
+
+</body>
+</html>
